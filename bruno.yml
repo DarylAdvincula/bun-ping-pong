@@ -1,0 +1,67 @@
+opencollection: 1.0.0
+info:
+  name: bun-ping-pong
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+  environments:
+    - name: bun-ping-pong
+      variables:
+        - name: base-url
+          value: http://127.0.0.1:8787
+          description: |-
+            default dev:
+            http://localhost:5173
+            deployed dev:
+            http://127.0.0.1:8787
+items:
+  - info:
+      name: ping
+      type: http
+      seq: 1
+    http:
+      method: GET
+      url: '{{base-url}}/ping'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: pong
+      type: http
+      seq: 2
+    http:
+      method: POST
+      url: '{{base-url}}/pong'
+      body:
+        type: json
+        data: |-
+          {
+            "message": "hahahaha"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-14T03:54:54.010Z'
+    exportedUsing: Bruno

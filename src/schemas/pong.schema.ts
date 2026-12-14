@@ -1,0 +1,8 @@
+import z from "zod";
+
+export const PongSchema = z.object({
+  message: z.string({ error: "Message is required" })
+    .trim()
+    .min(1, { error: "Message must be at least 1 character long" })
+    .max(100, { error: "Message must be at most 100 characters long" }),
+});

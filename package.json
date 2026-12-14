@@ -1,0 +1,28 @@
+{
+  "name": "bun-ping-pong",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "build": "cf build",
+    "deploy": "wrangler deploy",
+    "typecheck": "cf workers types && tsc"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
+    "hono": "^5.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.10",
+    "@hono/cli": "^1.0.0",
+    "@types/bun": "^1.4.5",
+    "cf": "^1.0.0-rc.9",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "wrangler": "^4.173.1"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "workerd"
+  ]
+}
