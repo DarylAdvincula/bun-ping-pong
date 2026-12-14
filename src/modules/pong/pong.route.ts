@@ -3,8 +3,11 @@ import { validate } from "../../middlewares/validate.middleware";
 import { PongSchema } from "./pong.schema";
 import { drizzle } from "drizzle-orm/d1";
 import { createPong, findAllPongs, findPong } from "./pong.service";
+import { requireAuth, type AuthEnv } from "../../middlewares/auth.middleware";
 
-const pong = new Hono<{ Bindings: Env }>();
+const pong = new Hono<AuthEnv>();
+
+pong.use("*", requireAuth);
 
 pong.get("/", async c => {
   const result = await findAllPongs(drizzle(c.env.DB));

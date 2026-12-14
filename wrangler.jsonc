@@ -16,5 +16,8 @@
 			"database_id": "d7aa8638-60b2-419c-a6da-dbf833cc4569",
 			"migrations_dir": "migrations"
 		}
-	]
+	],
+	"vars": {
+	  "SUPABASE_URL": "https://bphrnoxiwvmztlfdqxfk.supabase.co"
+	}
 }
