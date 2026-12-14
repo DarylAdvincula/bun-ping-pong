@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { logger } from "hono/logger";
 import { cors } from "hono/cors";
-import ping from "./routes/ping.route";
-import pong from "./routes/pong.route";
+import ping from "./modules/ping/ping.route";
+import pong from "./modules/pong/pong.route";
 import { HTTPException } from "hono/http-exception";
 
 const app = new Hono();

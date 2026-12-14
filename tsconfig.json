@@ -18,7 +18,8 @@
   },
   "include": [
     "src",
+    "worker-configuration.d.ts",
     "cloudflare.config.ts",
-    ".cloudflare/types"
+    ".cloudflare/types",
   ]
 }

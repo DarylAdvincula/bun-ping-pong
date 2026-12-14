@@ -1,6 +1,20 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ping-pong-api",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-12-14"
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ping-pong-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-14",
+	"observability": {
+		"logs": {
+			"enabled": false,
+			"invocation_logs": true
+		}
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "bun-ping-pong-db",
+			"database_id": "d7aa8638-60b2-419c-a6da-dbf833cc4569",
+			"migrations_dir": "migrations"
+		}
+	]
 }
