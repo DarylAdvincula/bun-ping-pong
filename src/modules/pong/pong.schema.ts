@@ -6,3 +6,5 @@ export const PongCreateSchema = z.object({
     .min(1, { error: "Message must be at least 1 character long" })
     .max(100, { error: "Message must be at most 100 characters long" }),
 });
+
+export const PongUpdateSchema = PongCreateSchema.partial();

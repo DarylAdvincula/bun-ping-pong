@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { validate } from "../../middlewares/validate.middleware";
-import { PongCreateSchema } from "./pong.schema";
+import { PongCreateSchema, PongUpdateSchema } from "./pong.schema";
 import { drizzle } from "drizzle-orm/d1";
-import { createPong, deletePong, findAllPongs, findPong } from "./pong.service";
+import { createPong, deletePong, findAllPongs, findPong, updatePong } from "./pong.service";
 import { requireAuth } from "../../middlewares/auth.middleware";
 import type { AuthEnv } from "../../common/types.common";
 
@@ -23,6 +23,12 @@ pong.post("/", validate(PongCreateSchema), async c => {
 pong.get("/:id", async c => {
   const id = Number(c.req.param("id"));
   const result = await findPong(drizzle(c.env.DB), id);
+  return c.json(result, 200);
+});
+
+pong.patch("/:id", validate(PongUpdateSchema), async c => {
+  const id = Number(c.req.param("id"));
+  const result = await updatePong(drizzle(c.env.DB), id, c.req.valid("json"));
   return c.json(result, 200);
 });
 

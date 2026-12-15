@@ -1,4 +1,4 @@
-import type { PongCreateDto, PongDto } from "./pong.dto";
+import type { PongCreateDto, PongDto, PongUpdateDto } from "./pong.dto";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 import { Pongs } from "./pong.db.schema";
 import { desc, eq } from "drizzle-orm";
@@ -19,6 +19,15 @@ export async function findAllPongs(db: DrizzleD1Database): Promise<PongDto[]> {
 
 export async function createPong(db: DrizzleD1Database, createDto: PongCreateDto): Promise<PongDto> {
   const [row] = await db.insert(Pongs).values(createDto).returning();
+  return row;
+}
+
+export async function updatePong(db: DrizzleD1Database, id: number, updateDto: PongUpdateDto): Promise<PongDto> {
+  const [row] = await db.update(Pongs).set(updateDto).where(eq(Pongs.id, id)).returning();
+
+  if (!row)
+    throw new HTTPException(404, { message: "Pong not found." });
+
   return row;
 }
 
