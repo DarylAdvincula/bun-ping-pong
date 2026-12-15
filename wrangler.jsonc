@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "ping-pong-api",
+	"name": "bun-ping-pong",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-14",
 	"observability": {
