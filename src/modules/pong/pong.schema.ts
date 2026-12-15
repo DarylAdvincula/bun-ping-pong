@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const PongSchema = z.object({
+export const PongCreateSchema = z.object({
   message: z.string({ error: "Message is required" })
     .trim()
     .min(1, { error: "Message must be at least 1 character long" })
